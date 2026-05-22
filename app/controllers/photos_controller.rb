@@ -2,7 +2,11 @@
 
 class PhotosController < ApplicationController
   def index
-    @photos = Photo.includes(:likes).all
-    @liked_photo_ids = current_user.likes.pluck(:photo_id).to_set
+    @query = params[:query].to_s.strip
+    @photos = Photo.with_like_data.search_by_photographer(@query)
+  end
+
+  def liked
+    @photos = current_user.liked_photos.with_like_data
   end
 end

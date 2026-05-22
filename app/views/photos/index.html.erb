@@ -1,8 +1,28 @@
-<h1 class='font-bold text-2xl '>Explore Photos</h1>
-<p class='py-2 text-gray-500 text-sm mb-4'>View and like photos</p>
+<section class="px-4 pb-6">
+  <div class="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div>
+      <h1 class="text-2xl font-bold">All Photos</h1>
+      <p class="py-2 text-sm text-gray-500">Browse the seeded gallery and like your favorites.</p>
+    </div>
 
-<div class="min-h-screen bg-gray-50 px-4">
-  <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
-    <%= render partial: "photo_card", collection: @photos, as: :photo %>
+    <%= form_with url: photos_path, method: :get, class: "flex w-full gap-2 sm:max-w-md" do |form| %>
+      <%= form.label :query, "Search by photographer", class: "sr-only" %>
+      <%= form.search_field :query,
+        value: @query,
+        placeholder: "Search photographer",
+        class: "min-w-0 flex-1 rounded border border-gray-300 px-3 py-2 text-sm" %>
+      <%= form.submit "Search", class: "rounded bg-clever-blue px-4 py-2 text-sm font-semibold text-white" %>
+    <% end %>
   </div>
-</div>
+
+  <% if @photos.any? %>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <%= render partial: "photo_card", collection: @photos, as: :photo, locals: { gallery_context: :all } %>
+    </div>
+  <% else %>
+    <div class="rounded border border-gray-200 bg-white p-8 text-center">
+      <p class="font-semibold">No photos found.</p>
+      <p class="mt-1 text-sm text-gray-500">Try another photographer name.</p>
+    </div>
+  <% end %>
+</section>

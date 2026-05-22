@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe 'Photo likes', type: :system do
@@ -23,14 +25,20 @@ RSpec.describe 'Photo likes', type: :system do
     expect(page).to have_content('Test Photographer')
     expect(photo.likes.count).to eq(0)
 
-    click_button class: 'like-button'
+    click_button 'Like photo by Test Photographerindex'
 
     expect(page).to have_css('.star-fill', visible: true)
+    expect(page).to have_content('1 like')
     expect(photo.likes.reload.count).to eq(1)
 
-    click_button class: 'like-button'
+    click_link 'Liked Photos'
+
+    expect(page).to have_content('Test Photographerindex')
+
+    click_button 'Unlike photo by Test Photographerindex'
 
     expect(page).to have_css('.star-line', visible: true)
+    expect(page).to have_content('No liked photos yet')
     expect(photo.likes.reload.count).to eq(0)
   end
 end

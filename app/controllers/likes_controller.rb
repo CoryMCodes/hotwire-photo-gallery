@@ -4,9 +4,8 @@ class LikesController < ApplicationController
   def create
     @photo = Photo.find(params[:photo_id])
 
-    current_user.likes.find_or_create_by(photo: @photo)
-    @photo.likes.reload
-    @liked_photo_ids = current_user.likes.pluck(:photo_id).to_set
+    current_user.likes.create_or_find_by!(photo: @photo)
+    @photo.reload
 
     render partial: 'photos/like_button', locals: { photo: @photo }
   end
@@ -16,10 +15,21 @@ class LikesController < ApplicationController
 
     @photo = like.photo
 
-    like.destroy
-    @photo.likes.reload
-    @liked_photo_ids = current_user.likes.pluck(:photo_id).to_set
+    like.destroy!
+    @photo.reload
+
+    return render_liked_gallery if params[:context] == 'liked'
 
     render partial: 'photos/like_button', locals: { photo: @photo }
+  end
+
+  private
+
+  def render_liked_gallery
+    render turbo_stream: turbo_stream.replace(
+      'liked-gallery',
+      partial: 'photos/liked_gallery',
+      locals: { photos: current_user.liked_photos.with_like_data }
+    )
   end
 end

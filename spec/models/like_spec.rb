@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe Like, type: :model do
@@ -20,6 +22,27 @@ RSpec.describe Like, type: :model do
 
       expect(duplicate_like).not_to be_valid
       expect(duplicate_like.errors[:user_id]).to include('has already been taken')
+    end
+
+    it 'keeps the photo like count in sync' do
+      user = User.create!(
+        email: 'counter@example.com',
+        password: 'password123'
+      )
+
+      photo = Photo.create!(
+        photographer: 'Test Photographer',
+        source_url: 'https://example.com/counter',
+        image_url: 'https://example.com/photo.jpg'
+      )
+
+      like = Like.create!(user: user, photo: photo)
+
+      expect(photo.reload.likes_count).to eq(1)
+
+      like.destroy!
+
+      expect(photo.reload.likes_count).to eq(0)
     end
   end
 end

@@ -1,10 +1,19 @@
-<div class='w-full flex justify-between items-center bg-clever-blue px-4 mb-4'>
-  <%= image_tag "logo.svg" %>
-  <span class='text-xl text-white font-extrabold'>CleverPhotoGallery</span>
-  <% if current_user %>
-    <%= button_to "Sign Out",
-    destroy_user_session_path,
-    method: :delete,
-    class: "text-white hover:underline" %>
-  <% end %>
-</div>
+<nav class="w-full bg-clever-blue px-4 py-3 mb-4">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <%= link_to root_path, class: "flex items-center gap-3 text-white" do %>
+      <%= image_tag "logo.svg", alt: "Clever logo", class: "h-9 w-9" %>
+      <span class="text-xl font-extrabold">CleverPhotoGallery</span>
+    <% end %>
+
+    <% if current_user %>
+      <div class="flex items-center gap-4 text-sm">
+        <%= link_to "All Photos", photos_path, class: "text-white hover:underline focus:underline" %>
+        <%= link_to "Liked Photos", liked_photos_path, class: "text-white hover:underline focus:underline" %>
+        <%= button_to "Sign Out",
+          destroy_user_session_path,
+          method: :delete,
+          class: "text-white hover:underline focus:underline" %>
+      </div>
+    <% end %>
+  </div>
+</nav>

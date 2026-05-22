@@ -1,22 +1,28 @@
+<% gallery_context = local_assigns.fetch(:gallery_context, :all) %>
+
 <div
+  id="<%= dom_id(photo, :card) %>"
   class="
-    flex flex-col bg-white rounded-lg shadow gap-4 md:h-72 xl:h-84, 2xl:h-96
+    flex h-full flex-col overflow-hidden rounded-lg bg-white shadow
   "
 >
-  <%= image_tag(photo.image_url, class: "aspect-3/2 object-cover rounded-lg") %>
+  <%= image_tag(photo.image_url, alt: photo.display_alt_text, class: "aspect-3/2 w-full object-cover") %>
   <div
     class='
-      flex md:flex-col lg:flex items-center justify-between gap-2 text-sm p-4
-      lg:flex-row
+      flex flex-1 items-end justify-between gap-3 p-4 text-sm
     '
   >
-    <div class='flex flex-col gap-2'>
-      <div class='font-extrabold'><%= photo.photographer %></div>
-      <%= link_to(photo.source_url, class: "flex gap-2 align-middle hover:underline") do %>
-        <%= image_tag("links.svg", class: "w-4") %>
-        pexels.com
+    <div class="min-w-0">
+      <div class="truncate font-extrabold"><%= photo.photographer %></div>
+      <%= link_to(photo.safe_source_url,
+        target: "_blank",
+        rel: "noopener",
+        title: photo.safe_source_url,
+        class: "mt-2 inline-flex max-w-full items-center gap-2 text-gray-600 hover:text-[#0075EB] hover:underline focus:text-[#0075EB] focus:underline") do %>
+        <%= image_tag("links.svg", alt: "", class: "w-4 shrink-0") %>
+        <span class="truncate">pexels.com</span>
       <% end %>
     </div>
-    <%= render "like_button", photo: photo %>
+    <%= render "like_button", photo: photo, gallery_context: gallery_context %>
   </div>
 </div>
